@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Happy Birthday Shamimar Islam! A beautiful 3D interactive celebration made for the one true love of my heart.">
+    <meta name="keywords" content="Shamimar Islam, Happy Birthday Shamimar Islam, My Love, Birthday Gift, 3D Birthday Celebration, Special Day">
+    <meta name="author" content="Shamimar Islam">
+    <title>Happy Birthday Shamimar Islam</title>
+    <link rel="shortcut icon" href="./icon.png" type="image/x-icon">
+    <link rel="stylesheet" href="main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="scene">
+    <div id="drag-container">
+        <div id="spin-container">
+            <img src="./images/q3.jpeg" alt="">
+            <img src="./images/q2.jpeg" alt="">
+            <img src="./images/q1.jpeg" alt="">
+            <img src="./images/q4.jpeg" alt="">
+            <img src="./images/q5.jpeg" alt="">
+            <img src="./images/q6.jpeg" alt="">
+            <img src="./images/q7.jpeg" alt="">
+            <img src="./images/q8.jpeg" alt="">
+            <img src="./images/q9.jpeg" alt="">
+            <img src="./images/q10.jpeg" alt="">
+            <img src="./images/q11.jpeg" alt="">
+            
+            <img src="./images/GiftBox.png" alt="Gift Box" class="gift-box-img" onclick="openGiftModal()">
+            <p style="">Happy<span style=""> Birthday</span> Shamima Islam</p>
+        </div>
+        <div id="ground"></div>
+    </div>
+    </div>
+
+    <!-- Message button opens Message Modal specifically -->
+    <button class="button" id="msg-btn" onclick="openMessageModal()"></button>
+
+    <div id="music-container"></div>
+
+    <!-- 1. Message Modal Popup (For Message Button) -->
+    <div id="message-modal" class="gift-modal-overlay" onclick="closeMessageModal(event)">
+        <div class="gift-modal-card message-card" onclick="event.stopPropagation()">
+            <button class="gift-modal-close" onclick="forceCloseMessageModal()">&times;</button>
+            <div class="message-modal-icon">
+                <img src="./images/Message.png" alt="Message Icon">
+            </div>
+            <h2 class="gift-modal-title">💌 Message for Shamima Islam</h2>
+            <p class="gift-modal-message">
+                <b>August 18, 2026</b><br><br>
+                My dearest <b>Shamima Islam</b>,<br><br>
+                You were my truest love, my sweetest dream, and the one who made my heart feel alive. On your birthday, I pray for your happiness, health, peace, and endless smiles. May every day of your life be filled with love, warmth, and beautiful memories. I will always cherish you. 💖🎂✨
+            </p>
+            <button class="gift-modal-btn message-btn" onclick="handleSendLove()">Send Love 💖</button>
+        </div>
+    </div>
+
+    <!-- 2. Gift Modal Popup (For Gift Box Image) -->
+    <div id="gift-modal" class="gift-modal-overlay" onclick="closeGiftModal(event)">
+        <div class="gift-modal-card" onclick="event.stopPropagation()">
+            <button class="gift-modal-close" onclick="forceCloseGiftModal()">&times;</button>
+            <div class="gift-modal-icon">
+                <img src="./images/GiftBox.png" alt="Gift Box">
+            </div>
+            <h2 class="gift-modal-title">🎁 Surprise Gift for Shamima Islam!</h2>
+            <p class="gift-modal-message">
+                You unlocked the birthday gift made especially for my one true love, <b>Shamima Islam</b>! 🎂✨<br>
+                May this gift bring you endless joy, peace, love, and beautiful memories. May your life be filled with success, laughter, and all the things your heart deserves. 🌟💖
+            </p>
+            <button class="gift-modal-btn" onclick="handleUnwrapMagic()">Unwrap Magic! 🎉</button>
+        </div>
+    </div>
+
+    <!-- 3. Photo Modal Popup -->
+    <div id="photo-modal" class="gift-modal-overlay" onclick="closePhotoModal(event)">
+        <div class="gift-modal-card photo-card" onclick="event.stopPropagation()">
+            <button class="gift-modal-close" onclick="forceClosePhotoModal()">&times;</button>
+            <div class="photo-modal-content">
+                <img id="photo-modal-img" src="" alt="Full Size Photo">
+            </div>
+        </div>
+    </div>
+
+    <script src='https://cdn.jsdelivr.net/npm/canvas-confetti@1/dist/confetti.browser.min.js'></script>
+    <script src="main.js"></script>
+
+    <script>
+        // Modal 1: Message Modal
+        function openMessageModal() {
+            launchHeartConfetti();
+            var modal = document.getElementById("message-modal");
+            if (modal) modal.classList.add("active");
+        }
+
+        function forceCloseMessageModal() {
+            var modal = document.getElementById("message-modal");
+            if (modal) modal.classList.remove("active");
+        }
+
+        function closeMessageModal(e) {
+            if (e && e.target === document.getElementById("message-modal")) {
+                forceCloseMessageModal();
+            }
+        }
+
+        function handleSendLove() {
+            launchHeartConfetti();
+            forceCloseMessageModal();
+        }
+
+        // Modal 2: Gift Box Modal
+        function openGiftModal() {
+            launchConfetti();
+            var modal = document.getElementById("gift-modal");
+            if (modal) modal.classList.add("active");
+        }
+
+        function forceCloseGiftModal() {
+            var modal = document.getElementById("gift-modal");
+            if (modal) modal.classList.remove("active");
+        }
+
+        function closeGiftModal(e) {
+            if (e && e.target === document.getElementById("gift-modal")) {
+                forceCloseGiftModal();
+            }
+        }
+
+        function handleUnwrapMagic() {
+            launchConfetti();
+            forceCloseGiftModal();
+        }
+
+        // Modal 3: Photo Modal
+        function openPhotoModal(imgSrc) {
+            var modal = document.getElementById("photo-modal");
+            var img = document.getElementById("photo-modal-img");
+            if (modal && img) {
+                img.src = imgSrc;
+                modal.classList.add("active");
+            }
+        }
+
+        function forceClosePhotoModal() {
+            var modal = document.getElementById("photo-modal");
+            if (modal) modal.classList.remove("active");
+        }
+
+        function closePhotoModal(e) {
+            if (e && e.target === document.getElementById("photo-modal")) {
+                forceClosePhotoModal();
+            }
+        }
+
+        // Confetti Explosions
+        function launchConfetti() {
+            confetti({
+                particleCount: 120,
+                spread: 80,
+                origin: { x: 0.1, y: 0.6 },
+                colors: ['#ff69b4', '#ff1493', '#ff85c2', '#fff', '#ffcef1', '#c084fc']
+            });
+            confetti({
+                particleCount: 120,
+                spread: 80,
+                origin: { x: 0.9, y: 0.6 },
+                colors: ['#ff69b4', '#ff1493', '#ff85c2', '#fff', '#ffcef1', '#c084fc']
+            });
+            setTimeout(() => {
+                confetti({
+                    particleCount: 120,
+                    spread: 120,
+                    startVelocity: 50,
+                    origin: { x: 0.5, y: 0.5 },
+                    colors: ['#ffd700', '#ff69b4', '#fff', '#a855f7', '#00f2fe']
+                });
+            }, 250);
+        }
+
+        function launchHeartConfetti() {
+            confetti({
+                particleCount: 90,
+                spread: 100,
+                startVelocity: 40,
+                origin: { x: 0.5, y: 0.5 },
+                colors: ['#ff1493', '#ff69b4', '#ff85c2', '#ffb6c1', '#ffffff']
+            });
+        }
+    </script>
+
+    <script>
+        window.onload = function () {
+            var audio = document.getElementById("myAudio");
+            if (audio) {
+                audio.muted = false;
+                audio.play().catch(function (e) {
+                    console.log('Audio playback failed:', e);
+                });
+            }
+
+            // Hiệu ứng pháo hoa và trái tim
+            const canvas = document.getElementById("canvas");
+            const ctx = canvas.getContext("2d");
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            function random(min, max) {
+                return Math.random() * (max - min) + min;
+            }
+
+            function Firework(x, y) {
+                this.x = x;
+                this.y = y;
+                this.radius = random(2, 4);
+                this.color = `hsl(${random(0, 360)}, 100%, 50%)`;
+                this.vx = random(-3, 3);
+                this.vy = random(-3, 3);
+                this.life = 100;
+            }
+
+            Firework.prototype.draw = function () {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            };
+
+            Firework.prototype.update = function () {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.life--;
+            };
+
+            function Heart(x, y) {
+                this.x = x;
+                this.y = y;
+                this.size = random(20, 40);
+                this.color = 'red';
+                this.vy = random(-2, -1);
+                this.opacity = 1;
+            }
+
+            Heart.prototype.draw = function () {
+                ctx.beginPath();
+                ctx.moveTo(this.x, this.y);
+                ctx.bezierCurveTo(this.x - this.size / 2, this.y - this.size / 2, this.x - this.size, this.y + this.size / 3, this.x, this.y + this.size);
+                ctx.bezierCurveTo(this.x + this.size, this.y + this.size / 3, this.x + this.size / 2, this.y - this.size / 2, this.x, this.y);
+                ctx.fillStyle = this.color;
+                ctx.globalAlpha = this.opacity;
+                ctx.fill();
+                ctx.globalAlpha = 1;
+            };
+
+            Heart.prototype.update = function () {
+                this.y += this.vy;
+                this.opacity -= 0.01;
+            };
+
+            let fireworks = [];
+            let hearts = [];
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                if (Math.random() < 0.1) {
+                    fireworks.push(new Firework(random(0, canvas.width), random(0, canvas.height)));
+                }
+                if (Math.random() < 0.05) {
+                    hearts.push(new Heart(random(0, canvas.width), canvas.height));
+                }
+
+                fireworks.forEach((firework, index) => {
+                    firework.draw();
+                    firework.update();
+                    if (firework.life <= 0) {
+                        fireworks.splice(index, 1);
+                    }
+                });
+
+                hearts.forEach((heart, index) => {
+                    heart.draw();
+                    heart.update();
+                    if (heart.opacity <= 0) {
+                        hearts.splice(index, 1);
+                    }
+                });
+
+                requestAnimationFrame(animate);
+            }
+            animate();
+        };
+    </script>
+</body>
+
+</html>
